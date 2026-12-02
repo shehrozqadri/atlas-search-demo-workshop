@@ -110,8 +110,15 @@
 
     <script>
         // Configuration
+        const isApiOrigin = window.location.protocol !== 'file:' &&
+            (window.location.port === '3000' || window.location.port === '3010');
+
+        const apiBaseUrl = isApiOrigin
+            ? `${window.location.protocol}//${window.location.host}`
+            : 'http://localhost:3010';
+
         const CONFIG = {
-            apiBaseUrl: 'http://localhost:3010'
+            apiBaseUrl
         };
 
         // State

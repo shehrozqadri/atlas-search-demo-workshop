@@ -91,88 +91,88 @@ async function fullTextSearch(query) {
         // Uncomment the cursor = ... block below to run the demo steps
 
     let cursor;
-    cursor = moviesCollection.aggregate([
-            {
-                "$search": {
-                    "index": CONFIG.searchIndexName,
+    // cursor = moviesCollection.aggregate([
+    //         {
+    //             "$search": {
+    //                 "index": CONFIG.searchIndexName,
 
-                    "compound": {
-                        "must": [
-                            // --- DEMO STEP 2: Simple Full Text Search ---
-                            {
-                                "text": {
-                                    "path": ["title", "cast", "fullplot"],
-                                    "query": query
+    //                 "compound": {
+    //                     "must": [
+    //                         // --- DEMO STEP 2: Simple Full Text Search ---
+    //                         {
+    //                             "text": {
+    //                                 "path": ["title", "cast", "fullplot"],
+    //                                 "query": query
 
-                                    // --- DEMO STEP 3: Fuzzy ---
-                                    // Uncomment below to allow 1 character typo
-                                    // , "fuzzy": { "maxEdits": 2, "prefixLength": 0, "maxExpansions": 50 }
+    //                                 // --- DEMO STEP 3: Fuzzy ---
+    //                                 // Uncomment below to allow 1 character typo
+    //                                 // , "fuzzy": { "maxEdits": 2, "prefixLength": 0, "maxExpansions": 50 }
 
-                                    // --- DEMO STEP 4: Match Criteria ---
-                                    // Uncomment below to implement matchCriteria
-                                    // , "matchCriteria": "all"
-                                }
-                            }
-                        ]
-                        // --- DEMO STEP 5: Range and Equals ---
-                        // Uncomment the 'filter' block below
+    //                                 // --- DEMO STEP 4: Match Criteria ---
+    //                                 // Uncomment below to implement matchCriteria
+    //                                 // , "matchCriteria": "all"
+    //                             }
+    //                         }
+    //                     ]
+    //                     // --- DEMO STEP 5: Range and Equals ---
+    //                     // Uncomment the 'filter' block below
 
-                        // , "filter": [
-                        //     // --- DEMO: Range ---
-                        //     { "range": { "path": "year", "gt": 2000 } }
-                        //     // --- DEMO: Equals ---
-                        //     // Uncomment below
-                        //     , { "equals": { "path": "genres", "value": "Action" } }
-                        // ]
+    //                     // , "filter": [
+    //                     //     // --- DEMO: Range ---
+    //                     //     { "range": { "path": "year", "gt": 2000 } }
+    //                     //     // --- DEMO: Equals ---
+    //                     //     // Uncomment below
+    //                     //     , { "equals": { "path": "genres", "value": "Action" } }
+    //                     // ]
 
-                        // --- DEMO STEP 6: Compound Search ---
-                        // Uncomment the 'should' block below
+    //                     // --- DEMO STEP 6: Compound Search ---
+    //                     // Uncomment the 'should' block below
 
-                        // , "should": [
-                        //     {
-                        //         "text": {
-                        //             "path": "fullplot",
-                        //             "query": query
-                        //             // --- DEMO STEP 8: Boost Search Scores ---
-                        //             // Uncomment each line below to boost movies matching this clause
-                        //             // , "score": { "boost": { "path": "imdb.rating", "undefined": 5 } }
-                        //             // , "score": { "boost": { "value": 5 } }
-                        //             // , "score": { "constant": { "value": 5 } }
+    //                     // , "should": [
+    //                     //     {
+    //                     //         "text": {
+    //                     //             "path": "fullplot",
+    //                     //             "query": query
+    //                     //             // --- DEMO STEP 8: Boost Search Scores ---
+    //                     //             // Uncomment each line below to boost movies matching this clause
+    //                     //             // , "score": { "boost": { "path": "imdb.rating", "undefined": 5 } }
+    //                     //             // , "score": { "boost": { "value": 5 } }
+    //                     //             // , "score": { "constant": { "value": 5 } }
 
-                        //             // --- DEMO STEP 12: Synonyms ---
-                        //             // Uncomment below to map words like 'car' to 'automobile'
-                        //             , "synonyms": "my_synonyms"
-                        //         }
-                        //     }
-                        // ]
-                        // Uncomment below to implement minimumShouldMatch
-                        //, "minimumShouldMatch": 1
+    //                     //             // --- DEMO STEP 12: Synonyms ---
+    //                     //             // Uncomment below to map words like 'car' to 'automobile'
+    //                     //             // , "synonyms": "my_synonyms"
+    //                     //         }
+    //                     //     }
+    //                     // ]
+    //                     //Uncomment below to implement minimumShouldMatch
+    //                     //, "minimumShouldMatch": 1
 
-                    }
+    //                 }
 
-                    // --- DEMO STEP 11: Highlighting (Search) ---
-                    // Uncomment below
-                    // , "highlight": { "path": "fullplot" }
+    //                 // --- DEMO STEP 11: Highlighting (Search) ---
+    //                 // Uncomment below
+    //                 // , "highlight": { "path": "fullplot" }
 
-                    // --- DEMO STEP 9: Modify Sort Order ---
-                    // Uncomment below
-                   // , "sort": { "year": -1 }
-                }
-            },
-            // --- DEMO STEP 7: Search Scores ---
-            // We can project the score using $meta.
-            {
-                $project: {
-                    title: 1, year: 1, cast: 1, fullplot: 1, poster: 1, genres: 1, imdb: 1, released: 1, runtime: 1, rated: 1
-                    // Uncomment below to add search score
-                    // , score: { $meta: "searchScore" }
+    //                 // --- DEMO STEP 9: Modify Sort Order ---
+    //                 // Uncomment below
+    //             // , "sort": { "year": -1 }
+    //             }
+    //         },
+    //         // --- DEMO STEP 7: Search Scores ---
+    //         // We can project the score using $meta.
+    //         {
+    //             $project: {
+    //                 title: 1, year: 1, cast: 1, fullplot: 1, poster: 1, genres: 1, imdb: 1, released: 1, runtime: 1, rated: 1
+    //                 // Uncomment below to add search score
+    //                 // , score: { $meta: "searchScore" }
 
-                    // --- DEMO STEP 11: Highlighting (Project) ---
-                    // Uncomment below
-                    // , highlights: { $meta: "searchHighlights" }
-                }
-            }
-        ]);
+    //                 // --- DEMO STEP 11: Highlighting (Project) ---
+    //                 // Uncomment below
+    //                 // , highlights: { $meta: "searchHighlights" }
+    //             }
+    //         }
+    //     ]);
     // uncomment till here
 
          if (!cursor) 
